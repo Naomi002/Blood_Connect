@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <color name="blue">#364968</color>
+
+    <color name="gray">#C3C3C4</color>
+    <color name="red">#FF0000</color>
+    <!-- Primary Palette (Softer) -->
+    <color name="primary">#D84315</color>
+    <color name="primary_soft">#FF7043</color>
+    <color name="primary_bg">#FBE9E7</color>
+
+    <!-- Accent / Positive -->
+    <color name="emerald">#00897B</color>
+    <color name="emerald_soft">#4DB6AC</color>
+    <color name="emerald_bg">#E0F2F1</color>
+
+    <!-- Neutral -->
+    <color name="bg_main">#F7F8FA</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="surface">#F0F1F3</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1C1B1F</color>
+    <color name="text_secondary">#49454F</color>
+    <color name="text_tertiary">#79747E</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Semantic -->
+    <color name="available_green">#2E7D32</color>
+    <color name="unavailable">#9E9E9E</color>
+    <color name="warning_amber">#F57F17</color>
+    <color name="info_blue">#1565C0</color>
+
+    <!-- Gradient -->
+    <color name="grad_start">#D84315</color>
+    <color name="grad_end">#AD1457</color>
+
+    <!-- Bottom Nav -->
+    <color name="nav_active">#D84315</color>
+    <color name="nav_inactive">#9E9E9E</color>
+
+    <!-- Misc -->
+    <color name="divider">#F0F0F0</color>
+    <color name="shadow_ambient">#08000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Keep existing for compatibility -->
+    <color name="blood_red">#C62828</color>
+    <color name="radio_text_color">#424242</color>
+
+</resources>

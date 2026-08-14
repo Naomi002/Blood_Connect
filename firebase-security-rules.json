@@ -1,0 +1,94 @@
+{
+  "rules": {
+
+    // ─────────────────────────────────────────────────────────
+    // BloodConnect — Firebase Realtime Database Security Rules
+    // Week 6: Backend finalization (Fatin Sadab Sinan)
+    //
+    // Design principles:
+    //   1. Only authenticated users can read or write anything.
+    //   2. A user can only write to their own profile node.
+    //   3. Blood requests: anyone authenticated can read;
+    //      only the seeker who created it can update/delete it.
+    //   4. Donation records: a donor can create their own records;
+    //      only the donor can read their own records.
+    //   5. Notifications: only the recipient can read their own;
+    //      any authenticated user can create (to send a request).
+    //   6. Blood banks: read-only for all authenticated users
+    //      (write only via Admin SDK / Firebase Console).
+    // ─────────────────────────────────────────────────────────
+
+    "users": {
+      // Any authenticated user can read the public donor list
+      // (needed for Find Donor and Map searches)
+      ".read": "auth != null",
+
+      "$userId": {
+        // Each user can only write to their own node
+        ".write": "auth != null && auth.uid === $userId",
+        ".read":  "auth != null"
+      }
+    },
+
+    "bloodRequests": {
+      // Any authenticated user can read all active requests
+      ".read": "auth != null",
+
+      "$requestId": {
+        // Any authenticated user can create a new request
+        ".write": "auth != null && (
+          !data.exists() ||
+          data.child('seekerId').val() === auth.uid
+        )",
+        // Validate required fields on creation
+        ".validate": "newData.hasChildren(['requestId','seekerId','bloodGroupNeeded',
+                       'hospitalName','urgencyLevel','status','createdAt'])"
+      }
+    },
+
+    "donationRecords": {
+      // Donors can only read their own donation records
+      "$recordId": {
+        ".read":  "auth != null && data.child('donorId').val() === auth.uid",
+        // Allow creation by authenticated user; no deletion allowed
+        ".write": "auth != null && (
+          !data.exists() &&
+          newData.child('donorId').val() === auth.uid
+        )",
+        ".validate": "newData.hasChildren(['recordId','donorId','donationDate','createdAt'])"
+      }
+    },
+
+    "notifications": {
+      "$notificationId": {
+        // Only the recipient can read their own notification
+        ".read":  "auth != null && data.child('recipientId').val() === auth.uid",
+        // Any authenticated user can create a notification (to alert a donor)
+        // Only the recipient can mark it as read (write after creation)
+        ".write": "auth != null && (
+          !data.exists() ||
+          data.child('recipientId').val() === auth.uid
+        )",
+        ".validate": "newData.hasChildren(['notificationId','recipientId','title'])"
+      }
+    },
+
+    "bloodBanks": {
+      // Read-only for all authenticated users
+      // Write only via Firebase Console or Admin SDK
+      ".read":  "auth != null",
+      ".write": false
+    },
+
+    "bloodInventory": {
+      ".read":  "auth != null",
+      ".write": false
+    },
+
+    // Deny everything not explicitly listed above
+    "$other": {
+      ".read":  false,
+      ".write": false
+    }
+  }
+}

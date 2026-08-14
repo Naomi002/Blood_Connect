@@ -1,0 +1,80 @@
+plugins {
+    alias(libs.plugins.android.application)
+    id 'com.google.gms.google-services'
+}
+
+// Week 6: Load API key from local.properties (never hardcode in manifest)
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+
+android {
+    namespace 'com.gp3.bloodconnect'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.gp3.bloodconnect"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Inject Maps API key from local.properties into AndroidManifest
+        manifestPlaceholders = [
+            MAPS_API_KEY: localProperties.getProperty('MAPS_API_KEY', '')
+        ]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+
+    // Firebase
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-database'
+    implementation 'com.google.firebase:firebase-auth:24.0.1'
+
+    // Google Maps & Location
+    implementation 'com.google.android.gms:play-services-maps:19.0.0'
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
+
+    // Existing dependencies
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    // ... your existing dependencies ...
+
+    // Lottie Animations (animated blood drops, hearts, etc.)
+    implementation 'com.airbnb.android:lottie:6.3.0'
+
+    // Shimmer Effect (Facebook-style loading shimmer)
+    implementation 'com.facebook.shimmer:shimmer:0.5.0'
+
+    // Circular Progress Indicator
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // Glide for profile images (optional but nice)
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+}

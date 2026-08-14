@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Week 6: Production backup rules (Sinan)
+    Excludes sensitive local caches from Google account backup.
+    Firebase data is synced server-side — no local DB to back up.
+-->
+<full-backup-content>
+    <!-- Exclude notification seen-IDs cache (device-specific, not sensitive) -->
+    <exclude domain="sharedpref" path="notif_prefs.xml" />
+
+    <!-- Exclude connectivity/offline state (device-specific) -->
+    <exclude domain="sharedpref" path="blood_connect_prefs.xml" />
+
+    <!-- Exclude any cached location data -->
+    <exclude domain="cache" path="." />
+
+    <!-- Include: nothing special — Firebase holds all user data server-side -->
+</full-backup-content>
